@@ -1,109 +1,126 @@
 "use client";
 
 import Navbar from "@/components/Layout/Navbar";
-import Footer from "@/components/Layout/Footer";
 import Hero from "@/components/Hero";
+import Footer from "@/components/Layout/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
-import BMICalculator from "@/components/BMICalculator";
-import Reviews from "@/components/Reviews";
-import { MoveRight, Zap, Target, UserCheck } from "lucide-react";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Crown, Shield, Zap } from "lucide-react";
 
 export default function Home() {
   return (
     <SmoothScroll>
-      <div className="flex flex-col min-h-screen">
+      <div className="flex flex-col min-h-screen bg-background">
         <Navbar />
         
         <main>
           <Hero />
 
-          {/* About Preview */}
-          <section className="py-24 bg-black">
+          {/* Luxury Manifesto Section */}
+          <section className="py-40 bg-black relative">
             <div className="container mx-auto px-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                <div className="relative aspect-square rounded-2xl overflow-hidden border border-white/10 group">
-                  <div className="absolute inset-0 bg-accent/20 mix-blend-overlay group-hover:bg-transparent transition-all duration-700" />
-                  <img 
-                    src="/assets/gallery/Screenshot 2026-03-16 180705.png" 
-                    alt="Gym interior" 
-                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80";
-                    }}
-                  />
+              <div className="flex flex-col lg:flex-row gap-32 items-center">
+                <div className="lg:w-1/2 relative">
+                   <div className="absolute -inset-10 border border-accent/20 rounded-[4rem] -z-10" />
+                   <img 
+                      src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&q=80" 
+                      alt="Manifesto" 
+                      className="rounded-[3rem] grayscale hover:grayscale-0 transition-all duration-1000 shadow-2xl"
+                   />
                 </div>
-                <div>
-                  <h2 className="text-accent text-xl font-medium tracking-[0.5em] uppercase mb-4">About the Gym</h2>
-                  <h3 className="text-5xl md:text-7xl font-bebas mb-8 leading-tight">
-                    Where Champions Are <span className="text-white/50">Forged</span>
-                  </h3>
-                  <p className="text-gray-400 text-lg leading-relaxed mb-8">
-                    Heart Beat Gym is more than just a place to sweat. It's a premium fitness destination designed for those who demand excellence. With state-of-the-art equipment and a professional atmosphere, we help you break through your limits.
+                <div className="lg:w-1/2">
+                  <span className="text-xs font-outfit font-bold text-accent uppercase tracking-[0.8em] mb-8 block">The Manifesto</span>
+                  <h2 className="text-6xl md:text-8xl font-bebas leading-[0.9] text-white mb-10">THE <span className="text-accent underline decoration-white/10 decoration-8">{"GOLD"}</span> STANDARD.</h2>
+                  <p className="text-lg font-outfit text-gray-500 leading-relaxed max-w-xl mb-12 uppercase tracking-widest">
+                    {"WE DIDN'T JUST BUILD A GYM. WE ARCHITECTED A SYSTEM FOR ASCENSION. Heart Beat Gym is the ultimate intersection of science, luxury, and raw human potential."}
                   </p>
-                  <Link href="/about" className="group flex items-center gap-4 text-white font-bebas text-2xl tracking-widest hover:text-accent transition-colors">
-                    Our Story <MoveRight className="group-hover:translate-x-3 transition-transform" />
-                  </Link>
+                  <div className="grid grid-cols-2 gap-12">
+                    <ManifestoStat label="Facility" value="Pinnacle" />
+                    <ManifestoStat label="Coaching" value="Master" />
+                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Features / Services Preview */}
-          <section className="py-24 bg-secondary">
-            <div className="container mx-auto px-6">
-              <div className="text-center mb-16">
-                <h2 className="text-accent text-xl font-medium tracking-[0.5em] uppercase mb-4">Our Expertise</h2>
-                <h3 className="text-5xl md:text-7xl font-bebas">Unleash Your Potential</h3>
-              </div>
+          {/* Collection Grid */}
+          <section className="py-40 bg-secondary">
+            <div className="container mx-auto px-6 mb-24">
+               <div className="flex flex-col md:flex-row justify-between items-end gap-10">
+                  <h2 className="text-7xl md:text-[8vw] font-bebas leading-none text-white">THE <br /> <span className="text-accent">COLLECTION</span></h2>
+                  <Link href="/services" className="group flex items-center gap-4 text-accent font-outfit font-bold uppercase tracking-[0.4em] mb-4">
+                     Explore All <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  </Link>
+               </div>
+            </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {[
-                  { icon: <Zap className="text-accent" size={40} />, title: "Strength", desc: "Build explosive power with our elite strength programs." },
-                  { icon: <Target className="text-accent" size={40} />, title: "Endurance", desc: "Push your cardiovascular limits with high-intensity training." },
-                  { icon: <UserCheck className="text-accent" size={40} />, title: "Personal Training", desc: "Get specialized guidance tailored precisely to your goals." },
-                ].map((feature, i) => (
-                  <div key={i} className="bg-black/50 p-10 rounded-2xl border border-white/5 hover:border-accent/30 transition-all duration-300 group">
-                    <div className="mb-6 transform group-hover:scale-110 transition-transform duration-300">{feature.icon}</div>
-                    <h4 className="text-3xl font-bebas mb-4 group-hover:text-accent transition-colors">{feature.title}</h4>
-                    <p className="text-gray-400 leading-relaxed">{feature.desc}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3">
+               <CollectionCard 
+                  title="Hyper-Trophy" 
+                  img="https://images.unsplash.com/photo-1581009146145-b5ef03a7401f?auto=format&fit=crop&q=80" 
+                  category="Strength"
+               />
+               <CollectionCard 
+                  title="Aeronautics" 
+                  img="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80" 
+                  category="Cardio"
+                  active
+               />
+               <CollectionCard 
+                  title="Neurogenics" 
+                  img="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80" 
+                  category="Recovery"
+               />
             </div>
           </section>
 
-          {/* BMI Calculator Section */}
-          <BMICalculator />
-
-          {/* Reviews Section */}
-          <Reviews />
-
-          {/* Call to Action */}
-          <section className="py-24 relative overflow-hidden">
-            <div className="absolute inset-0 z-0">
-               <img 
-                src="https://images.unsplash.com/photo-1541534741688-6078c64b52d3?auto=format&fit=crop&q=80" 
-                alt="Gym Background" 
-                className="w-full h-full object-cover opacity-20"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
-            </div>
-            
-            <div className="container mx-auto px-6 relative z-10">
-              <div className="max-w-3xl">
-                <h3 className="text-6xl md:text-8xl font-bebas mb-8">Ready to <br />Transform?</h3>
-                <p className="text-xl text-gray-300 mb-10 uppercase tracking-widest">Limited memberships available this month. Join the elite squad today.</p>
-                <Link href="/register" className="inline-block bg-accent text-white px-12 py-5 rounded-full font-bebas text-3xl hover:bg-white hover:text-accent transition-all duration-300 shadow-[0_0_30px_rgba(255,46,0,0.5)]">
-                  Start Your Journey
-                </Link>
-              </div>
-            </div>
+          {/* CTA Banner */}
+          <section className="py-40 bg-black relative overflow-hidden">
+             <div className="container mx-auto px-6">
+                <div className="relative border border-accent/30 p-24 md:p-32 rounded-[5rem] text-center overflow-hidden">
+                   <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 blur-[150px] -z-10" />
+                   <Crown className="text-accent mx-auto mb-12" size={80} />
+                   <h2 className="text-7xl md:text-[10vw] font-bebas leading-none text-white mb-12">CLAIM YOUR <br /> <span className="text-accent">INHERITANCE.</span></h2>
+                   <Link href="/register">
+                      <button className="bg-white text-black px-20 py-8 rounded-full font-bebas text-4xl hover:bg-accent hover:text-white transition-all duration-500 shadow-2xl">
+                        JOIN THE ELITE
+                      </button>
+                   </Link>
+                </div>
+             </div>
           </section>
         </main>
 
         <Footer />
       </div>
     </SmoothScroll>
+  );
+}
+
+function ManifestoStat({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <h4 className="text-4xl font-bebas text-white mb-2">{value}</h4>
+      <p className="text-[10px] font-outfit text-accent uppercase tracking-[0.4em]">{label}</p>
+    </div>
+  );
+}
+
+function CollectionCard({ title, img, category, active }: { title: string; img: string; category: string; active?: boolean }) {
+  return (
+    <div className="relative aspect-[3/4] group overflow-hidden cursor-pointer border-r border-white/5 last:border-0">
+      <img 
+         src={img} 
+         alt={title} 
+         className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" 
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
+      <div className="absolute bottom-12 left-12">
+        <span className="text-[10px] font-outfit text-accent uppercase tracking-[0.8em] mb-4 block">{category}</span>
+        <h3 className="text-6xl font-bebas text-white uppercase leading-none">{title}</h3>
+      </div>
+      {active && <div className="absolute top-12 right-12 w-3 h-3 bg-accent rounded-full shadow-[0_0_15px_rgba(212,175,55,1)]" />}
+    </div>
   );
 }

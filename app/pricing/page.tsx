@@ -1,123 +1,111 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Navbar from "@/components/Layout/Navbar";
 import Footer from "@/components/Layout/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
-import { getDocuments } from "@/lib/firestore";
-import { Check } from "lucide-react";
 import { motion } from "framer-motion";
+import { Check, Crown, Shield, Star } from "lucide-react";
 import Link from "next/link";
 
-const fallbackPlans = [
-  { 
-    id: "1", 
-    name: "Classic", 
-    price: "₹1,999", 
-    period: "Month",
-    features: ["Standard Access", "Locker Room", "Cardio Zone", "Basic Support"],
-    highlight: false
-  },
-  { 
-    id: "2", 
-    name: "Elite", 
-    price: "₹3,999", 
-    period: "Month",
-    features: ["All-Day Access", "Sauna & Spa", "Personal Training", "Group Classes", "Supplements Discount"],
-    highlight: true
-  },
-  { 
-    id: "3", 
-    name: "Legacy", 
-    price: "₹14,999", 
-    period: "Year",
-    features: ["Full VIP Access", "24/7 Support", "Private Coaching", "Nutrition Plan", "Merch Starter Pack"],
-    highlight: false
-  },
-];
-
 export default function Pricing() {
-  const [plans, setPlans] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchPlans = async () => {
-      try {
-        const data = await getDocuments("pricing");
-        setPlans(data.length > 0 ? data : fallbackPlans);
-      } catch (error) {
-        console.error("Error fetching pricing:", error);
-        setPlans(fallbackPlans);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchPlans();
-  }, []);
+  const plans = [
+    {
+      name: "ESSENTIAL",
+      price: "4,999",
+      features: ["Full Facility Access", "Locker Credits", "Base Coaching Diagnostics", "Sanctuary Lounge"],
+      icon: <Shield className="text-gray-500" />
+    },
+    {
+      name: "PRESTIGE",
+      price: "12,999",
+      features: ["Priority Access", "Master Mentorship (4x)", "Biometric Tracking", "Nutritional Engineering", "Elite Recovery Room"],
+      icon: <Star className="text-accent" />,
+      highlight: true
+    },
+    {
+      name: "SOVEREIGN",
+      price: "24,999",
+      features: ["24/7 Red-Key Access", "Unlimited Mentorship", "Personal Logistics Lead", "Private Suite", "The Vault NFT"],
+      icon: <Crown className="text-accent" />
+    }
+  ];
 
   return (
     <SmoothScroll>
-      <div className="flex flex-col min-h-screen">
+      <div className="flex flex-col min-h-screen bg-background text-white font-outfit">
         <Navbar />
         
-        <main className="pt-32 pb-24">
-          <section className="container mx-auto px-6 mb-24 text-center">
-            <h1 className="text-7xl md:text-9xl font-bebas mb-8">CHOOSE YOUR <span className="text-accent">LEGACY</span></h1>
-            <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto uppercase tracking-widest leading-relaxed">
-              TRANSPARENT PRICING FOR SERIOUS RESULTS. NO HIDDEN FEES, JUST PURE GAINS.
-            </p>
+        <main className="pt-40 pb-24">
+          <section className="container mx-auto px-6 mb-32 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1 }}
+            >
+              <h1 className="text-8xl md:text-[12vw] font-bebas leading-[0.85] mb-8">
+                THE <span className="text-accent underline decoration-white/10 decoration-8">COMMITMENT.</span>
+              </h1>
+              <p className="text-lg md:text-2xl text-gray-400 max-w-2xl mx-auto uppercase tracking-[0.4em] font-bold leading-relaxed">
+                TRANSPARENT PASSES TO THE ZENITH OF PERFORMANCE.
+              </p>
+            </motion.div>
           </section>
 
-          <section className="container mx-auto px-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+          <section className="container mx-auto px-6 mb-40">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
               {plans.map((plan, i) => (
-                <motion.div 
-                  key={plan.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  viewport={{ once: true }}
-                  className={`relative p-12 rounded-[2.5rem] border ${
+                <div 
+                  key={i} 
+                  className={`relative p-12 md:p-16 rounded-[4rem] border transition-all duration-500 flex flex-col ${
                     plan.highlight 
-                      ? "bg-accent border-accent text-white shadow-[0_20px_50px_rgba(255,46,0,0.3)] scale-105 z-10" 
-                      : "bg-secondary border-white/5 text-white"
-                  } flex flex-col`}
+                      ? "bg-secondary border-accent shadow-[0_0_50px_rgba(212,175,55,0.15)] scale-105 z-10" 
+                      : "bg-black border-white/5 hover:border-accent/40"
+                  }`}
                 >
-                  {plan.highlight && (
-                    <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-white text-accent px-6 py-2 rounded-full font-bebas text-lg uppercase tracking-widest">
-                      Most Popular
+                  <div className="mb-12">
+                    <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-8 border border-white/10">
+                       {plan.icon}
                     </div>
-                  )}
-
-                  <h3 className="text-5xl font-bebas mb-2 uppercase tracking-tight">{plan.name}</h3>
-                  <div className="flex items-baseline gap-2 mb-8">
-                    <span className="text-6xl font-bebas">{plan.price}</span>
-                    <span className={`text-lg uppercase opacity-60`}>/ {plan.period}</span>
+                    <h3 className="text-4xl font-bebas tracking-widest text-white mb-2">{plan.name}</h3>
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-accent font-outfit font-bold">₹</span>
+                      <span className="text-6xl font-bebas text-white">{plan.price}</span>
+                      <span className="text-gray-600 font-bold text-xs">/SET</span>
+                    </div>
                   </div>
 
-                  <ul className="space-y-6 mb-12 flex-grow">
-                    {plan.features.map((feature: string, idx: number) => (
-                      <li key={idx} className="flex gap-4 items-start">
-                        <div className={`mt-1 p-1 rounded-full ${plan.highlight ? "bg-white text-accent" : "bg-accent text-white"}`}>
-                          <Check size={14} strokeWidth={4} />
-                        </div>
-                        <span className="text-lg leading-tight uppercase font-medium">{feature}</span>
+                  <ul className="space-y-6 mb-16 flex-1">
+                    {plan.features.map((feature, j) => (
+                      <li key={j} className="flex gap-4 items-center text-sm font-bold text-gray-500 uppercase tracking-widest">
+                        <Check className="text-accent shrink-0" size={16} />
+                        {feature}
                       </li>
                     ))}
                   </ul>
 
-                  <Link href="/register" className="w-full">
-                    <button className={`w-full py-5 rounded-full font-bebas text-2xl uppercase tracking-widest transition-all ${
-                      plan.highlight 
-                        ? "bg-white text-accent hover:bg-black hover:text-white" 
-                        : "bg-accent text-white hover:bg-white hover:text-accent font-bebas"
+                  <Link href="/register">
+                    <button className={`w-full py-6 rounded-full font-bebas text-2xl tracking-widest transition-all ${
+                       plan.highlight 
+                        ? "bg-accent text-black hover:bg-white" 
+                        : "border border-white/10 text-white hover:bg-white hover:text-black"
                     }`}>
-                      Select Plan
+                      SELECT CONTRACT
                     </button>
                   </Link>
-                </motion.div>
+
+                  {plan.highlight && (
+                    <div className="absolute top-0 right-12 -translate-y-1/2 bg-accent text-black px-6 py-2 rounded-full font-bebas text-lg tracking-widest">
+                      PRESTIGE CHOICE
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
+          </section>
+
+          {/* Guarantee */}
+          <section className="container mx-auto px-6 text-center">
+             <p className="text-gray-600 uppercase tracking-[1em] text-[10px] font-bold">Absolute Transparency. No Hidden Charges. Full Integrity.</p>
           </section>
         </main>
 

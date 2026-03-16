@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Bebas_Neue } from "next/font/google";
+import { Inter, Bebas_Neue, Outfit } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,9 +13,14 @@ const bebasNeue = Bebas_Neue({
   subsets: ["latin"],
 });
 
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
-  title: "HEART BEAT GYM | Train Hard. Stay Strong.",
-  description: "Experience premium fitness at Heart Beat Gym, Yelahanka. Modern equipment, expert trainers, and cinematic vibes.",
+  title: "HEART BEAT GYM | Luxury Fitness Collection",
+  description: "Experience the ultimate in premium fitness. Heart Beat Gym, Yelahanka. Master educators, prestige equipment, and curated vibes.",
 };
 
 export default function RootLayout({
@@ -25,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${bebasNeue.variable} antialiased`}>
+      <body className={`${inter.variable} ${bebasNeue.variable} ${outfit.variable} antialiased`}>
         {children}
       </body>
     </html>

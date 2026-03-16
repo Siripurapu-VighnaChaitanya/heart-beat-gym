@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0b0b;
+  --background: #000000;
   --foreground: #ffffff;
-  --accent: #ff2e00;
-  --secondary: #1a1a1a;
+  --accent: #d4af37;
+  --secondary: #111111;
+  --glass: rgba(0, 0, 0, 0.6);
+  --border: rgba(212, 175, 55, 0.2);
 }
 
 @theme inline {
@@ -12,8 +14,11 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-secondary: var(--secondary);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--border);
   --font-bebas: var(--font-bebas);
   --font-inter: var(--font-inter);
+  --font-outfit: var(--font-outfit);
 }
 
 body {
