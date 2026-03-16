@@ -46,7 +46,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={containerRef} className="relative min-h-[110vh] flex items-center justify-center overflow-hidden bg-black">
+    <section ref={containerRef} className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black pt-32">
       {/* Luxurious Visuals */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black z-10" />
@@ -68,7 +68,7 @@ export default function Hero() {
              <div className="h-px w-20 bg-accent/50" />
           </motion.div>
 
-          <h1 className="text-7xl md:text-[14vw] font-bebas leading-[0.85] text-white hero-line uppercase">
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-bebas leading-[0.85] text-white hero-line uppercase">
             ARCHITECTS OF <br /> 
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent via-white to-accent">SUPREMACY.</span>
           </h1>

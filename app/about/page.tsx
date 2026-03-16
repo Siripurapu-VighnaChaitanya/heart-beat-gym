@@ -12,15 +12,15 @@ export default function About() {
       <div className="flex flex-col min-h-screen bg-background text-white font-outfit">
         <Navbar />
         
-        <main className="pt-40 pb-24">
-          <section className="container mx-auto px-6 mb-32 text-center">
+        <main className="pt-32 pb-24">
+          <section className="container mx-auto px-6 mb-24 text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
             >
               <span className="text-xs font-bold text-accent uppercase tracking-[1em] mb-8 block">Est. 2024</span>
-              <h1 className="text-8xl md:text-[12vw] font-bebas leading-[0.85] mb-12">
+              <h1 className="text-6xl md:text-8xl font-bebas leading-[0.85] mb-12">
                 THE <span className="text-accent underline decoration-white/10 decoration-8">VAULT</span> <br /> OF POWER
               </h1>
               <p className="text-lg md:text-2xl text-gray-400 max-w-4xl mx-auto uppercase tracking-widest leading-relaxed font-bold">
@@ -30,7 +30,7 @@ export default function About() {
           </section>
 
           {/* Philosophy */}
-          <section className="container mx-auto px-6 mb-40">
+          <section className="container mx-auto px-6 mb-24">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
                <div className="relative">
                   <div className="absolute -inset-4 border border-accent/20 rounded-[2rem] -z-10" />
@@ -62,7 +62,7 @@ export default function About() {
           </section>
 
           {/* Stats Bar */}
-          <section className="bg-secondary py-24 mb-40">
+          <section className="bg-secondary py-16 mb-24">
              <div className="container mx-auto px-6">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
                    <StatItem value="100%" label="EXCLUSIVITY" />
@@ -79,7 +79,7 @@ export default function About() {
                <div className="absolute top-0 left-0 w-full h-full bg-accent/5 -z-10" />
                <h2 className="text-7xl font-bebas mb-10 uppercase">THE <span className="text-accent">SANCTUARY</span></h2>
                <p className="text-gray-500 uppercase tracking-widest mb-16 max-w-xl">3rd Floor, Amrutha Varshini, 325, Road, Yelahanka New Town, Bengaluru.</p>
-               <div className="w-full h-[500px] rounded-[3rem] overflow-hidden border border-accent/20 grayscale hover:grayscale-0 transition-all duration-1000">
+               <div className="w-full h-[500px] rounded-[3rem] overflow-hidden border border-accent/20 transition-all duration-1000">
                   <iframe 
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15544.7554611585!2d77.5855!3d13.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1f9d!2sYelahanka!5e0!3m2!1sen!2sin!4v1625000000000!5m2!1sen!2sin" 
                     width="100%" 
@@ -116,7 +116,7 @@ function AboutFacetedItem({ icon, title, desc }: any) {
 function AboutImage({ src }: { src: string }) {
   return (
     <div className="rounded-[2.5rem] overflow-hidden border border-white/10 aspect-square">
-      <img src={src} className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" alt="Gym" />
+      <img src={src} className="w-full h-full object-cover transition-all duration-700" alt="Gym" />
     </div>
   );
 }

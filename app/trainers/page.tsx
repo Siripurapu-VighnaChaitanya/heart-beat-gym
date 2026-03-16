@@ -37,14 +37,14 @@ export default function Trainers() {
       <div className="flex flex-col min-h-screen bg-background text-white font-outfit">
         <Navbar />
         
-        <main className="pt-40 pb-24">
-          <section className="container mx-auto px-6 mb-32">
+        <main className="pt-32 pb-24">
+          <section className="container mx-auto px-6 mb-24">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1 }}
             >
-              <h1 className="text-8xl md:text-[12vw] font-bebas leading-[0.85] mb-8">
+              <h1 className="text-6xl md:text-8xl font-bebas leading-[0.85] mb-8">
                 THE <span className="text-accent underline decoration-white/10 decoration-8">MASTERS</span>
               </h1>
               <div className="flex flex-col md:flex-row gap-12 justify-between items-end">
@@ -55,7 +55,7 @@ export default function Trainers() {
             </motion.div>
           </section>
 
-          <section className="container mx-auto px-6 mb-40">
+          <section className="container mx-auto px-6 mb-24">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
                {trainers.map((trainer, i) => (
                  <div key={i} className="group relative rounded-[4rem] overflow-hidden border border-accent/20">
@@ -63,7 +63,7 @@ export default function Trainers() {
                        <img 
                           src={trainer.img} 
                           alt={trainer.name} 
-                          className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000"
+                          className="w-full h-full object-cover group-hover:scale-110 transition-all duration-1000"
                        />
                     </div>
                     {/* Floating Info */}

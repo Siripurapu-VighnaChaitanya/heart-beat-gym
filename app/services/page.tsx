@@ -44,9 +44,9 @@ export default function Services() {
       <div className="flex flex-col min-h-screen bg-background text-white font-outfit">
         <Navbar />
         
-        <main className="pt-40 pb-24">
+        <main className="pt-32 pb-24">
           <section className="container mx-auto px-6 mb-32">
-            <h1 className="text-8xl md:text-[10vw] font-bebas leading-[0.85] mb-8">
+            <h1 className="text-6xl md:text-8xl font-bebas leading-[0.85] mb-8">
               THE <span className="text-accent underline decoration-white/10 decoration-8">PROGRAMS</span>
             </h1>
             <p className="text-lg md:text-2xl text-gray-400 max-w-2xl uppercase tracking-[0.4em] font-bold leading-relaxed">
@@ -54,14 +54,14 @@ export default function Services() {
             </p>
           </section>
 
-          <section className="container mx-auto px-6 mb-40">
+          <section className="container mx-auto px-6 mb-24">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-20">
               {services.map((service, i) => (
                 <div key={i} className="group relative rounded-[4rem] overflow-hidden aspect-[16/10] border border-white/5">
                    <img 
                       src={service.img} 
                       alt={service.title} 
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000"
                    />
                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                    
