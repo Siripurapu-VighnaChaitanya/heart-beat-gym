@@ -16,7 +16,6 @@ export default function Hero() {
   const [images, setImages] = useState<HTMLImageElement[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Preload images
   useEffect(() => {
     const loadedImages: HTMLImageElement[] = [];
     let loadedCount = 0;
@@ -26,16 +25,13 @@ export default function Hero() {
       img.src = `/assets/hero-frames/ezgif-frame-${String(i).padStart(3, "0")}.jpg`;
       img.onload = () => {
         loadedCount++;
-        if (loadedCount === FRAME_COUNT) {
-          setIsLoaded(true);
-        }
+        if (loadedCount === FRAME_COUNT) setIsLoaded(true);
       };
       loadedImages.push(img);
     }
     setImages(loadedImages);
   }, []);
 
-  // GSAP Animation
   useEffect(() => {
     if (!isLoaded || !canvasRef.current || !containerRef.current) return;
 
@@ -43,7 +39,6 @@ export default function Hero() {
     const context = canvas.getContext("2d");
     if (!context) return;
 
-    // Set canvas size
     const setCanvasSize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -56,7 +51,6 @@ export default function Hero() {
         const canvasRatio = canvas.width / canvas.height;
         const imgRatio = img.width / img.height;
         
-        // Object-fit: cover logic
         let drawWidth, drawHeight, offsetX, offsetY;
         if (canvasRatio > imgRatio) {
           drawWidth = canvas.width;
@@ -79,15 +73,13 @@ export default function Hero() {
     setCanvasSize();
 
     const sequence = { frame: 0 };
-
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
         start: "top top",
-        end: "+=300%", // Scroll distance
-        scrub: 1, // Smooth interaction
+        end: "+=300%",
+        scrub: 1.5, // Smoother scrub
         pin: true,
-        anticipatePin: 1,
       },
     });
 
@@ -98,12 +90,8 @@ export default function Hero() {
       onUpdate: () => renderFrame(Math.round(sequence.frame)),
     });
 
-    // Parallax text animation
-    tl.to(".hero-text", {
-      y: -200,
-      opacity: 0,
-      ease: "none",
-    }, 0);
+    tl.to(".hero-overlay", { opacity: 0.9, ease: "none" }, 0);
+    tl.to(".hero-content", { y: -100, scale: 1.1, opacity: 0, ease: "none" }, 0.5);
 
     return () => {
       window.removeEventListener("resize", setCanvasSize);
@@ -113,72 +101,62 @@ export default function Hero() {
 
   return (
     <section ref={containerRef} className="relative w-full h-screen overflow-hidden bg-black">
-      {/* Loader */}
       {!isLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black z-50">
-          <div className="text-center">
-            <h2 className="text-4xl font-bebas text-accent animate-pulse mb-4">HEART BEAT GYM</h2>
-            <div className="w-64 h-1 bg-white/10 rounded-full overflow-hidden">
+        <div className="absolute inset-0 flex items-center justify-center bg-black z-[100]">
+          <div className="flex flex-col items-center">
+            <h2 className="text-6xl font-bebas text-white glow-text animate-pulse mb-8">HEART BEAT</h2>
+            <div className="w-80 h-[2px] bg-white/5 rounded-full overflow-hidden relative">
               <motion.div 
-                className="h-full bg-accent" 
+                className="absolute inset-y-0 left-0 bg-accent glow"
                 initial={{ width: 0 }}
                 animate={{ width: "100%" }}
-                transition={{ duration: 2 }}
+                transition={{ duration: 2.5, ease: "easeInOut" }}
               />
             </div>
+            <p className="mt-4 text-[10px] font-syne uppercase tracking-[0.8em] text-accent font-bold">Initializing Performance</p>
           </div>
         </div>
       )}
 
-      {/* Hero Canvas */}
-      <canvas
-        ref={canvasRef}
-        className="block w-full h-full object-cover opacity-60"
-      />
+      <canvas ref={canvasRef} className="block w-full h-full object-cover opacity-40 hero-canvas" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-background hero-overlay" />
 
-      {/* Dark Overlay Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black" />
-
-      {/* Content */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center hero-text">
-        <motion.h1
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="text-6xl md:text-9xl font-bebas leading-tight mb-6"
-        >
-          Train <span className="text-accent underline decoration-4 underline-offset-8">Hard.</span> <br />
-          Stay Strong.
-        </motion.h1>
-        
-        <motion.p
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.7 }}
-          className="text-lg md:text-2xl text-gray-300 max-w-2xl mb-10 tracking-widest uppercase"
-        >
-          Push your limits and redefine what's possible at the most premium gym in Yelahanka.
-        </motion.p>
-
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center hero-content pointer-events-none">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.9 }}
-          className="flex flex-col md:flex-row gap-6"
+          initial={{ opacity: 0, scale: 0.9, y: 50 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className="pointer-events-auto"
         >
-          <Link href="/register" className="bg-accent text-white px-10 py-4 rounded-full font-bebas text-2xl hover:bg-white hover:text-accent transition-all duration-300 transform hover:scale-105 shadow-[0_0_20px_rgba(255,46,0,0.4)] flex items-center justify-center">
-            Join Now
-          </Link>
-          <Link href="/pricing" className="border-2 border-white text-white px-10 py-4 rounded-full font-bebas text-2xl hover:bg-white hover:text-black transition-all duration-300 flex items-center justify-center">
-            View Plans
-          </Link>
+          <h1 className="text-[12vw] md:text-[8vw] font-bebas leading-[0.85] mb-8 text-white">
+            PRACTICE <br /> 
+            <span className="text-accent glow-text">PERFECTION</span>
+          </h1>
+          
+          <p className="text-sm md:text-lg font-syne text-gray-400 max-w-lg mx-auto mb-12 tracking-[0.4em] uppercase font-bold leading-relaxed">
+            The elite sanctuary for those who refuse to be ordinary.
+          </p>
+
+          <div className="flex flex-col md:flex-row gap-8 justify-center items-center">
+            <Link href="/register" className="group relative glass px-12 py-5 rounded-full font-bebas text-3xl transition-all duration-500 hover:scale-105 active:scale-95">
+              <span className="relative z-10 text-white group-hover:text-accent transition-colors">Join Elite</span>
+              <div className="absolute inset-0 bg-accent opacity-0 group-hover:opacity-100 transition-opacity rounded-full -z-10 blur-xl scale-110" />
+            </Link>
+            <Link href="/pricing" className="text-xl font-bebas tracking-widest text-white/50 hover:text-white transition-all group flex items-center gap-4">
+              Explore Plans 
+              <span className="w-12 h-[1px] bg-white/20 group-hover:w-20 group-hover:bg-accent transition-all duration-500" />
+            </Link>
+          </div>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-        <span className="text-xs uppercase tracking-[0.3em] font-medium text-gray-400">Scroll</span>
-        <div className="w-[1px] h-12 bg-gradient-to-b from-accent to-transparent" />
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
+        <p className="text-[10px] font-syne uppercase tracking-[1em] text-white/20">Scroll</p>
+        <motion.div 
+          animate={{ y: [0, 15, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="w-px h-20 bg-gradient-to-b from-accent to-transparent" 
+        />
       </div>
     </section>
   );

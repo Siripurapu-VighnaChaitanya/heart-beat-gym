@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b0b0b;
+  --background: #050505;
   --foreground: #ffffff;
-  --accent: #ff2e00;
-  --secondary: #1a1a1a;
+  --accent: #ff1f1f;
+  --secondary: #0f0f0f;
+  --glass: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.08);
 }
 
 @theme inline {
@@ -12,8 +14,11 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-secondary: var(--secondary);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--border);
   --font-bebas: var(--font-bebas);
   --font-inter: var(--font-inter);
+  --font-syne: var(--font-syne);
 }
 
 body {
@@ -28,18 +33,25 @@ h1, h2, h3, h4, h5, h6, .font-bebas {
   text-transform: uppercase;
 }
 
-/* Custom Utilities */
 .text-gradient {
-  background: linear-gradient(to right, #ff2e00, #ff6b4a);
+  background: linear-gradient(to right, var(--accent), #ff6b4a);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.bg-glass {
-  background: rgba(26, 26, 26, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+.glow {
+  box-shadow: 0 0 30px rgba(255, 31, 31, 0.2);
+}
+
+.glow-text {
+  text-shadow: 0 0 15px rgba(255, 31, 31, 0.5);
 }
 
 /* Lenis Recommended CSS */

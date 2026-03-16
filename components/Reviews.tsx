@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { addDocument, getDocuments } from "@/lib/firestore";
-import { Star } from "lucide-react";
+import { Star, MessageCircle, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Reviews() {
@@ -24,89 +24,96 @@ export default function Reviews() {
     try {
       await addDocument("reviews", { ...newReview, approved: false });
       setNewReview({ name: "", rating: 5, text: "" });
-      alert("Review submitted! It will appear once approved by admin.");
+      alert("Testomony transmitted. Awaiting verification.");
     } catch (error) {
-      console.error("Error submitting review:", error);
+      console.error(error);
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section className="py-24 bg-secondary">
+    <section className="py-40 bg-background relative overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-accent text-xl font-medium tracking-[0.5em] uppercase mb-4">Testimonials</h2>
-          <h3 className="text-5xl md:text-7xl font-bebas">Voices of <span className="text-white/50">Steel</span></h3>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          {/* Review List Slider-like grid */}
-          <div className="space-y-6">
-            {reviews.length > 0 ? reviews.map((review, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="bg-black p-8 rounded-2xl border border-white/5"
-              >
-                <div className="flex gap-1 text-accent mb-4">
-                  {[...Array(review.rating)].map((_, idx) => <Star key={idx} size={16} fill="currentColor" />)}
-                </div>
-                <p className="text-gray-300 italic mb-6 leading-relaxed">"{review.text}"</p>
-                <p className="font-bebas text-xl tracking-widest">— {review.name}</p>
-              </motion.div>
-            )) : (
-               <div className="bg-black p-8 rounded-2xl border border-white/5 opacity-50">
-                <p className="text-gray-500 italic">No reviews yet. Be the first to share your journey!</p>
-              </div>
-            )}
+        <div className="flex flex-col lg:flex-row gap-24">
+          
+          <div className="lg:w-1/2">
+             <span className="text-xs font-syne font-bold text-accent uppercase tracking-[1em] mb-8 block">Voices</span>
+             <h2 className="text-8xl md:text-[8vw] font-bebas leading-[0.85] mb-12">THE <span className="text-white/20">{"STEEL"}</span> <br /> DIARIES</h2>
+             
+             <div className="space-y-12 max-h-[600px] overflow-y-auto pr-8 custom-scrollbar">
+               {reviews.length > 0 ? reviews.map((review, i) => (
+                 <motion.div 
+                   key={i}
+                   initial={{ opacity: 0, x: -30 }}
+                   whileInView={{ opacity: 1, x: 0 }}
+                   className="glass p-12 rounded-[3.5rem] relative"
+                 >
+                   <div className="flex gap-2 text-accent mb-8">
+                      {[...Array(review.rating)].map((_, idx) => <Star key={idx} size={14} fill="currentColor" />)}
+                   </div>
+                   <p className="text-xl font-syne text-gray-400 italic mb-8 leading-relaxed uppercase tracking-wider">{`"${review.text}"`}</p>
+                   <div className="flex items-center gap-6">
+                      <div className="w-px h-12 bg-accent" />
+                      <p className="font-bebas text-3xl tracking-widest text-white">{review.name}</p>
+                   </div>
+                 </motion.div>
+               )) : (
+                 <div className="glass p-12 rounded-[3.5rem] opacity-30">
+                    <p className="font-syne text-gray-600 uppercase tracking-widest">Awaiting first transcript...</p>
+                 </div>
+               )}
+             </div>
           </div>
 
-          {/* Review Form */}
-          <div className="bg-black p-10 rounded-[2.5rem] border border-white/5 self-start">
-            <h4 className="text-3xl font-bebas mb-8 tracking-tighter">Submit a Review</h4>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">Display Name</label>
-                <input 
-                  type="text" 
-                  value={newReview.name}
-                  onChange={(e) => setNewReview({...newReview, name: e.target.value})}
-                  className="w-full bg-secondary border border-white/10 rounded-xl px-6 py-4 text-white focus:border-accent outline-none"
-                  required
-                />
-              </div>
-              <div>
-                <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">Rating (1-5)</label>
-                <select 
-                  value={newReview.rating}
-                  onChange={(e) => setNewReview({...newReview, rating: parseInt(e.target.value)})}
-                  className="w-full bg-secondary border border-white/10 rounded-xl px-6 py-4 text-white focus:border-accent outline-none appearance-none"
-                >
-                  {[5,4,3,2,1].map(n => <option key={n} value={n}>{n} Stars</option>)}
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs uppercase tracking-widest text-gray-500 mb-2">Your Story</label>
-                <textarea 
-                  rows={4}
-                  value={newReview.text}
-                  onChange={(e) => setNewReview({...newReview, text: e.target.value})}
-                  className="w-full bg-secondary border border-white/10 rounded-xl px-6 py-4 text-white focus:border-accent outline-none resize-none"
-                  required
-                />
-              </div>
-              <button 
-                type="submit"
-                disabled={loading}
-                className="w-full bg-accent text-white py-4 rounded-full font-bebas text-2xl uppercase tracking-widest hover:bg-white hover:text-accent transition-all duration-300"
-              >
-                {loading ? "Sending..." : "Post Review"}
-              </button>
-            </form>
+          <div className="lg:w-1/2">
+             <div className="glass p-12 md:p-20 rounded-[4rem] relative sticky top-32">
+                <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-accent/5 blur-[100px] -z-10" />
+                <h4 className="text-5xl font-bebas mb-12 tracking-tighter">Submit Transcript</h4>
+                <form onSubmit={handleSubmit} className="space-y-10">
+                   <div>
+                      <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-4 font-syne">Identity</label>
+                      <input 
+                        type="text" 
+                        required
+                        value={newReview.name}
+                        onChange={(e) => setNewReview({...newReview, name: e.target.value})}
+                        className="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-accent transition-colors uppercase text-sm font-bold tracking-widest placeholder:text-white/5"
+                        placeholder="Your Name"
+                      />
+                   </div>
+                   <div>
+                      <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-4 font-syne">Assessment (1-5)</label>
+                      <select 
+                        value={newReview.rating}
+                        onChange={(e) => setNewReview({...newReview, rating: parseInt(e.target.value)})}
+                        className="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-accent transition-colors uppercase text-sm font-bold tracking-widest appearance-none cursor-pointer"
+                      >
+                         {[5,4,3,2,1].map(n => <option key={n} value={n} className="bg-black text-white">{n} STARS</option>)}
+                      </select>
+                   </div>
+                   <div>
+                      <label className="block text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-4 font-syne">The Journey</label>
+                      <textarea 
+                        rows={4}
+                        required
+                        value={newReview.text}
+                        onChange={(e) => setNewReview({...newReview, text: e.target.value})}
+                        className="w-full bg-transparent border-b border-white/10 py-4 outline-none focus:border-accent transition-colors uppercase text-sm font-bold tracking-widest resize-none placeholder:text-white/5"
+                        placeholder="Narrative..."
+                      />
+                   </div>
+                   <button 
+                     type="submit" 
+                     disabled={loading}
+                     className="w-full py-6 rounded-full bg-white text-black font-bebas text-3xl hover:bg-accent hover:text-white transition-all duration-500 glow flex items-center justify-center gap-6"
+                   >
+                     {loading ? "Transmitting..." : <>Post Testimony <ArrowRight size={24} /></>}
+                   </button>
+                </form>
+             </div>
           </div>
+
         </div>
       </div>
     </section>
